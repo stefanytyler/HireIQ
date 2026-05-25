@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireIQ — HR Compensation & Hiring Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f5f6f8;--surface:#ffffff;--surface2:#f0f2f5;--surface3:#e8eaed;
+  --border:#e2e5e9;--border-strong:#c8cdd4;
+  --text:#1a1d23;--text-muted:#6b7280;--text-dim:#9ca3af;
+  --accent:#2563eb;--accent-light:#eff6ff;--accent-border:#bfdbfe;
+  --green:#16a34a;--green-light:#f0fdf4;--green-border:#bbf7d0;
+  --amber:#d97706;--amber-light:#fffbeb;--amber-border:#fde68a;
+  --red:#dc2626;--red-light:#fef2f2;--red-border:#fecaca;
+  --purple:#7c3aed;--purple-light:#f5f3ff;--purple-border:#ddd6fe;
+  --radius:8px;--radius-lg:12px;--radius-xl:16px;
+  --font:'Inter',sans-serif;--mono:'DM Mono',monospace;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 6px rgba(0,0,0,0.07),0 2px 4px rgba(0,0,0,0.05);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5;}
+.app{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.logo{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo svg{width:20px;height:20px;}
+.brand h1{font-size:20px;font-weight:600;letter-spacing:-0.02em;color:var(--text);}
+.brand p{font-size:13px;color:var(--text-muted);}
+
+/* Tabs */
+.tabs{display:flex;gap:1px;background:var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--border);}
+.tab{flex:1;padding:10px 8px;font-size:13px;font-family:var(--font);font-weight:500;cursor:pointer;background:var(--surface);border:none;color:var(--text-muted);transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;}
+.tab svg{width:14px;height:14px;flex-shrink:0;}
+.tab:hover{color:var(--text);background:#fafbfc;}
+.tab.active{background:var(--accent);color:white;}
+.pane{display:none;}.pane.show{display:block;}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);margin-bottom:1rem;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.card-header .card-title{margin:0;}
+hr{border:none;border-top:1px solid var(--border);margin:1.25rem 0;}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:12px;font-weight:500;color:var(--text-muted);}
+input,select,textarea{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:14px;font-family:var(--font);color:var(--text);width:100%;transition:border-color 0.15s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1);}
+select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;-webkit-appearance:none;padding-right:30px;}
+textarea{resize:vertical;min-height:100px;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;font-size:13px;font-family:var(--font);font-weight:500;border-radius:var(--radius);cursor:pointer;transition:all 0.15s;border:none;}
+.btn svg{width:15px;height:15px;}
+.btn-primary{background:var(--accent);color:white;}
+.btn-primary:hover{background:#1d4ed8;}
+.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text);}
+.btn-secondary:hover{background:var(--surface2);border-color:var(--border-strong);}
+.btn-success{background:var(--green);color:white;}
+.btn-success:hover{opacity:0.9;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-full{width:100%;}
+.btn-danger{background:var(--red-light);border:1px solid var(--red-border);color:var(--red);}
+.btn-danger:hover{background:#fee2e2;}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;}
+.badge-blue{background:var(--accent-light);color:var(--accent);border:1px solid var(--accent-border);}
+.badge-green{background:var(--green-light);color:var(--green);border:1px solid var(--green-border);}
+.badge-amber{background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-border);}
+.badge-red{background:var(--red-light);color:var(--red);border:1px solid var(--red-border);}
+.badge-purple{background:var(--purple-light);color:var(--purple);border:1px solid var(--purple-border);}
+
+/* Metrics */
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem;}
+.metric{background:var(--surface2);border-radius:var(--radius);padding:14px;}
+.metric-label{font-size:11px;color:var(--text-muted);margin-bottom:5px;font-weight:500;}
+.metric-value{font-size:22px;font-weight:600;font-family:var(--mono);letter-spacing:-0.02em;color:var(--text);}
+.metric-sub{font-size:11px;color:var(--text-dim);margin-top:3px;}
+
+/* Pay range bar */
+.pay-bar-wrap{margin:1.25rem 0;}
+.pay-bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:6px;}
+.pay-bar-track{height:10px;background:var(--surface2);border-radius:5px;position:relative;overflow:visible;}
+.pay-bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green),var(--accent),var(--purple));position:absolute;}
+.pay-bar-marker{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:white;border:2.5px solid var(--accent);transform:translateX(-50%);box-shadow:var(--shadow-md);}
+.pay-percentiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:1rem;}
+.percentile-item{text-align:center;padding:10px 6px;background:var(--surface2);border-radius:var(--radius);}
+.percentile-label{font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;}
+.percentile-value{font-size:14px;font-weight:600;font-family:var(--mono);color:var(--text);}
+.percentile-item.highlighted{background:var(--accent-light);border:1px solid var(--accent-border);}
+.percentile-item.highlighted .percentile-value{color:var(--accent);}
+
+/* Section tabs (within a card) */
+.subtabs{display:flex;gap:4px;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:0;}
+.subtab{padding:7px 14px;font-size:13px;cursor:pointer;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font);font-weight:500;transition:all 0.15s;}
+.subtab:hover{color:var(--text);}
+.subtab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.subpane{display:none;}.subpane.show{display:block;}
+
+/* JD output */
+.jd-output{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;font-size:13px;line-height:1.7;white-space:pre-wrap;font-family:var(--font);color:var(--text);min-height:200px;}
+.jd-section{margin-bottom:1rem;}
+.jd-section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:6px;}
+.jd-section p,.jd-section li{font-size:13px;color:var(--text);line-height:1.7;}
+.jd-section ul{padding-left:1.25rem;}
+.jd-section li{margin-bottom:3px;}
+
+/* Interview questions */
+.q-category{margin-bottom:1.25rem;}
+.q-category-title{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.q-list{display:flex;flex-direction:column;gap:6px;}
+.q-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface2);border-radius:var(--radius);border-left:3px solid var(--border-strong);}
+.q-item.behavioral{border-left-color:var(--accent);}
+.q-item.technical{border-left-color:var(--purple);}
+.q-item.culture{border-left-color:var(--green);}
+.q-item.situational{border-left-color:var(--amber);}
+.q-num{font-size:11px;font-weight:600;color:var(--text-dim);font-family:var(--mono);flex-shrink:0;margin-top:1px;}
+.q-text{font-size:13px;color:var(--text);line-height:1.5;}
+
+/* Candidate comparison */
+.candidate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:1rem;}
+.candidate-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;box-shadow:var(--shadow);position:relative;transition:box-shadow 0.15s;}
+.candidate-card:hover{box-shadow:var(--shadow-md);}
+.candidate-card.top-pick{border-color:var(--green-border);background:var(--green-light);}
+.candidate-rank{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text-muted);}
+.candidate-card.top-pick .candidate-rank{background:var(--green);color:white;}
+.candidate-name{font-size:15px;font-weight:600;margin-bottom:2px;padding-right:30px;}
+.candidate-meta{font-size:12px;color:var(--text-muted);margin-bottom:12px;}
+.score-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;font-family:var(--mono);margin:0 auto 12px;border:3px solid var(--border);}
+.score-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.score-bar-label{font-size:11px;color:var(--text-muted);width:80px;flex-shrink:0;}
+.score-bar-track{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.score-bar-fill{height:100%;border-radius:3px;background:var(--accent);}
+.score-bar-val{font-size:11px;font-family:var(--mono);color:var(--text-muted);width:24px;text-align:right;flex-shrink:0;}
+.ranking-list{display:flex;flex-direction:column;gap:8px;}
+.ranking-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+.ranking-item.rank-1{border-color:var(--green-border);background:var(--green-light);}
+.ranking-item.rank-2{border-color:var(--accent-border);background:var(--accent-light);}
+.ranking-item.rank-3{border-color:var(--amber-border);background:var(--amber-light);}
+.rank-num{font-size:18px;font-weight:700;font-family:var(--mono);width:28px;flex-shrink:0;}
+.rank-1 .rank-num{color:var(--green);}
+.rank-2 .rank-num{color:var(--accent);}
+.rank-3 .rank-num{color:var(--amber);}
+.rank-info{flex:1;}
+.rank-name{font-size:14px;font-weight:600;}
+.rank-role{font-size:12px;color:var(--text-muted);}
+.rank-score-wrap{text-align:right;}
+.rank-score{font-size:20px;font-weight:600;font-family:var(--mono);}
+.rank-score-label{font-size:11px;color:var(--text-muted);}
+.criteria-editor{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center;margin-bottom:8px;}
+.criteria-editor label{font-size:13px;color:var(--text);}
+.criteria-editor input[type=range]{padding:0;height:4px;}
+.empty{text-align:center;padding:3rem 0;color:var(--text-muted);}
+.empty svg{width:40px;height:40px;margin:0 auto 12px;display:block;opacity:0.2;}
+.empty p{font-size:14px;}
+.empty .empty-sub{font-size:12px;color:var(--text-dim);margin-top:4px;}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2px 9px;color:var(--text-muted);margin:2px;}
+.print-btn{display:none;}
+@media print{.tabs,.btn,.print-btn-hide{display:none!important;}.pane{display:block!important;}}
+@media(max-width:600px){.form-grid,.form-grid-3{grid-template-columns:1fr;}.metric-grid{grid-template-columns:repeat(2,1fr);}.pay-percentiles{grid-template-columns:repeat(3,1fr);}.candidate-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="brand"><h1>HireIQ</h1><p>HR Compensation &amp; Hiring Toolkit</p></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" id="tab-btn-pay" onclick="showTab('pay')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Pay Range
+    </button>
+    <button class="tab" id="tab-btn-jd" onclick="showTab('jd')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Job Description
+    </button>
+    <button class="tab" id="tab-btn-interview" onclick="showTab('interview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Interview Qs
+    </button>
+    <button class="tab" id="tab-btn-compare" onclick="showTab('compare')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="18" rx="1"/><rect x="9" y="8" width="6" height="13" rx="1"/><rect x="16" y="5" width="6" height="16" rx="1"/></svg>
+      Compare
+    </button>
+  </nav>
+
+  <!-- PAY RANGE -->
+  <div id="pane-pay" class="pane show">
+    <div class="card">
+      <p class="card-title">Role details</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Job title</label>
+          <input type="text" id="pay-title" placeholder="e.g. Software Engineer" list="title-suggestions">
+          <datalist id="title-suggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="pay-industry" onchange="updateTitleSuggestions()"></select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>City / Metro area</label>
+          <select id="pay-city"></select>
+        </div>
+        <div class="form-group">
+          <label>Years of experience</label>
+          <select id="pay-exp">
+            <option value="0">0–1 years (Entry)</option>
+            <option value="2">2–4 years (Junior)</option>
+            <option value="5" selected>5–7 years (Mid)</option>
+            <option value="8">8–12 years (Senior)</option>
+            <option value="13">13+ years (Principal/Lead)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Company size</label>
+          <select id="pay-size">
+            <option value="startup">Startup (1–50)</option>
+            <option value="small">Small (51–200)</option>
+            <option value="mid" selected>Mid-size (201–1000)</option>
+            <option value="large">Large (1001–5000)</option>
+            <option value="enterprise">Enterprise (5000+)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="calcPay()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Calculate pay range
+      </button>
+    </div>
+    <div id="pay-results"></div>
+  </div>
+
+  <!-- JOB DESCRIPTION -->
+  <div id="pane-jd" class="pane">
+    <div class="card">
+      <p class="card-title">Generate job description</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Job title</label>
+          <input type="text" id="jd-title" placeholder="e.g. Product Manager">
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="jd-industry"></select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>Experience level</label>
+          <select id="jd-level">
+            <option value="entry">Entry level</option>
+            <option value="mid" selected>Mid level</option>
+            <option value="senior">Senior level</option>
+            <option value="lead">Lead / Manager</option>
+            <option value="director">Director+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Work arrangement</label>
+          <select id="jd-arrangement">
+            <option value="onsite">On-site</option>
+            <option value="hybrid" selected>Hybrid</option>
+            <option value="remote">Remote</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Employment type</label>
+          <select id="jd-type">
+            <option value="fulltime" selected>Full-time</option>
+            <option value="parttime">Part-time</option>
+            <option value="contract">Contract</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="generateJD()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Generate job description
+      </button>
+    </div>
+    <div id="jd-output"></div>
+  </div>
+
+  <!-- INTERVIEW QUESTIONS -->
+  <div id="pane-interview" class="pane">
+    <div class="card">
+      <p class="card-title">Generate interview questions</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Job title</label>
+          <input type="text" id="iq-title" placeholder="e.g. Data Analyst">
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="iq-industry"></select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Experience level</label>
+          <select id="iq-level">
+            <option value="entry">Entry level</option>
+            <option value="mid" selected>Mid level</option>
+            <option value="senior">Senior level</option>
+            <option value="lead">Lead / Manager</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Question categories</label>
+          <select id="iq-cats" multiple style="height:90px;">
+            <option value="behavioral" selected>Behavioral</option>
+            <option value="technical" selected>Technical</option>
+            <option value="culture" selected>Culture fit</option>
+            <option value="situational" selected>Situational</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="generateIQ()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        Generate questions
+      </button>
+    </div>
+    <div id="iq-output"></div>
+  </div>
+
+  <!-- CANDIDATE COMPARE -->
+  <div id="pane-compare" class="pane">
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">Add candidate</p>
+        <button class="btn btn-secondary btn-sm" onclick="toggleCriteriaEditor()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+          Scoring weights
+        </button>
+      </div>
+      <div id="criteria-editor" style="display:none;background:var(--surface2);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;">
+        <p style="font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:10px;">Drag sliders to adjust scoring weights (total doesn't need to equal 100)</p>
+        <div id="criteria-sliders"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Candidate name</label>
+          <input type="text" id="cand-name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Applied role</label>
+          <input type="text" id="cand-role" placeholder="e.g. Senior Designer">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Years of experience</label>
+          <input type="number" id="cand-exp" placeholder="e.g. 6" min="0" max="40">
+        </div>
+        <div class="form-group">
+          <label>Education</label>
+          <select id="cand-edu">
+            <option value="highschool">High school / GED</option>
+            <option value="associate">Associate degree</option>
+            <option value="bachelor" selected>Bachelor's degree</option>
+            <option value="master">Master's degree</option>
+            <option value="phd">PhD / Doctorate</option>
+            <option value="bootcamp">Bootcamp / Certification</option>
+          </select>
+        </div>
+      </div>
+      <div id="score-inputs"></div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>Notes</label>
+        <textarea id="cand-notes" placeholder="Interview impressions, strengths, concerns..." style="min-height:70px;"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="addCandidate()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Add candidate
+      </button>
+    </div>
+    <div id="compare-results"></div>
+  </div>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────────
+var INDUSTRIES = [
+  'Technology & Software','Healthcare & Medical','Finance & Banking','Legal',
+  'Marketing & Advertising','Education','Manufacturing','Retail & E-commerce',
+  'Construction & Real Estate','Hospitality & Tourism','Non-profit','Government',
+  'Media & Entertainment','Transportation & Logistics','Energy & Utilities'
+];
+
+var CITIES = {
+  'San Francisco, CA':1.45,'New York, NY':1.42,'Seattle, WA':1.35,'Boston, MA':1.28,
+  'Washington, DC':1.22,'Los Angeles, CA':1.20,'Chicago, IL':1.10,'Austin, TX':1.08,
+  'Denver, CO':1.06,'Atlanta, GA':1.02,'Dallas, TX':1.05,'Miami, FL':1.00,
+  'Phoenix, AZ':0.97,'Minneapolis, MN':1.03,'Portland, OR':1.08,'Nashville, TN':0.96,
+  'Charlotte, NC':0.95,'Indianapolis, IN':0.92,'Columbus, OH':0.91,'Detroit, MI':0.93,
+  'Remote / National':1.00,'Other US City':0.90
+};
+
+var SIZE_MULT = {startup:0.88, small:0.93, mid:1.00, large:1.08, enterprise:1.15};
+
+// Base salaries by industry + experience tier (0,2,5,8,13 years)
+var BASE_PAY = {
+  'Technology & Software':       [62,82,115,148,185],
+  'Finance & Banking':           [58,78,108,142,178],
+  'Healthcare & Medical':        [52,68,95,128,162],
+  'Legal':                       [55,72,105,145,188],
+  'Marketing & Advertising':     [45,60,82,108,138],
+  'Education':                   [40,50,65,82,100],
+  'Manufacturing':                [48,62,85,110,138],
+  'Retail & E-commerce':         [40,52,72,96,122],
+  'Construction & Real Estate':  [50,65,90,118,148],
+  'Hospitality & Tourism':       [38,48,65,85,108],
+  'Non-profit':                  [40,52,70,90,112],
+  'Government':                  [48,60,82,108,132],
+  'Media & Entertainment':       [45,58,80,105,135],
+  'Transportation & Logistics':  [46,60,82,108,135],
+  'Energy & Utilities':          [52,68,95,125,158]
+};
+
+var EXP_IDX = {0:0, 2:1, 5:2, 8:3, 13:4};
+
+// Title keywords that bump pay up or down
+var TITLE_MODS = {
+  'senior':1.20,'lead':1.25,'principal':1.35,'staff':1.30,'director':1.55,
+  'vp':1.80,'vice president':1.80,'manager':1.25,'head of':1.40,'chief':2.00,
+  'junior':0.80,'associate':0.85,'intern':0.50,'entry':0.82,'coordinator':0.88,
+  'specialist':0.95,'analyst':0.92,'engineer':1.05,'architect':1.35,'scientist':1.15
+};
+
+var CRITERIA = [
+  {id:'experience', label:'Experience', weight:25},
+  {id:'skills',     label:'Technical skills', weight:25},
+  {id:'culture',    label:'Culture fit', weight:20},
+  {id:'leadership', label:'Leadership', weight:15},
+  {id:'communication', label:'Communication', weight:15}
+];
+
+// JD templates keyed by industry + level
+var JD_TEMPLATES = {
+  _default: {
+    entry: {
+      summary: 'We are looking for a motivated {title} to join our growing team. This is an excellent opportunity for someone early in their career to make an impact and grow their skills in a collaborative environment.',
+      responsibilities: ['Support day-to-day operations and project deliverables','Collaborate with team members across departments','Learn and apply best practices in {industry}','Document processes and maintain accurate records','Participate in team meetings and contribute ideas'],
+      requirements: ['0–2 years of relevant experience','Bachelor\'s degree or equivalent practical experience','Strong communication and organizational skills','Eagerness to learn and grow in a fast-paced environment','Proficiency in standard office tools and software'],
+      benefits: ['Competitive salary and benefits package','Health, dental, and vision insurance','401(k) with company match','Flexible work arrangements','Professional development budget','Collaborative and inclusive culture']
+    },
+    mid: {
+      summary: 'We are seeking an experienced {title} to join our team and drive meaningful results. You will collaborate with cross-functional teams and bring your expertise to solve complex challenges in {industry}.',
+      responsibilities: ['Lead key projects and initiatives from conception to delivery','Partner with stakeholders to define requirements and priorities','Mentor junior team members and share institutional knowledge','Analyze data and metrics to inform decisions','Drive process improvements and best practices'],
+      requirements: ['3–7 years of experience in a relevant role','Bachelor\'s degree in a related field','Proven track record of delivering results','Strong analytical and problem-solving skills','Excellent communication and collaboration abilities'],
+      benefits: ['Competitive salary and equity','Comprehensive health, dental, and vision coverage','401(k) with generous company match','Flexible/hybrid work schedule','Annual professional development stipend','Generous PTO policy']
+    },
+    senior: {
+      summary: 'We are looking for a seasoned {title} to take ownership of critical initiatives and help shape our strategy. You will be a key voice in decisions that impact our team and business outcomes in {industry}.',
+      responsibilities: ['Own and drive complex, high-impact projects end-to-end','Set technical and operational standards for the team','Mentor and develop junior and mid-level team members','Partner with leadership on strategic planning and roadmaps','Represent the team in cross-functional discussions'],
+      requirements: ['7+ years of progressive experience','Deep expertise in relevant tools, processes, and methodologies','Demonstrated ability to lead projects independently','Strong stakeholder management and communication skills','History of mentoring and developing team members'],
+      benefits: ['Top-of-market compensation and equity package','Premium health, dental, vision, and life insurance','401(k) with maximum company match','Flexible and remote-friendly work environment','Executive coaching and leadership development','Unlimited PTO']
+    },
+    lead: {
+      summary: 'We are hiring a {title} to lead a talented team and deliver exceptional outcomes. You will set direction, build culture, and be accountable for both people development and business results in {industry}.',
+      responsibilities: ['Lead, mentor, and grow a team of {industry} professionals','Define team goals aligned with company strategy','Own hiring, onboarding, and performance management','Drive cross-functional alignment and executive communication','Build scalable processes and a high-performance culture'],
+      requirements: ['8+ years of experience with 2+ years in a management role','Proven experience leading and developing high-performing teams','Strategic thinking with an ability to execute','Exceptional communication and stakeholder management','Experience working with senior leadership'],
+      benefits: ['Highly competitive salary and meaningful equity','Executive benefits package','Flexible PTO and remote work options','Leadership coaching and development','Company-wide impact and visibility']
+    },
+    director: {
+      summary: 'We seek a strategic {title} to lead a significant function and drive organisational growth. This executive-level role requires visionary leadership, deep industry expertise, and a track record of building and scaling teams in {industry}.',
+      responsibilities: ['Set the vision and multi-year roadmap for your function','Build, develop, and retain a world-class team','Partner with C-suite on company-wide strategic decisions','Drive significant business outcomes and report to executive leadership','Represent the company externally with key partners and stakeholders'],
+      requirements: ['12+ years of experience with 5+ years in senior leadership','Proven track record of leading large teams and complex organizations','Executive presence and board-level communication skills','Deep strategic and operational expertise','Experience in high-growth or enterprise environments'],
+      benefits: ['Executive compensation package with substantial equity','Comprehensive executive benefits','Flexible executive PTO','Significant company resources and budget authority','High-impact role with board visibility']
+    }
+  }
+};
+
+// Interview questions by category + level
+var IQ_BANK = {
+  behavioral: {
+    entry: [
+      'Tell me about a time you had to learn something new quickly. How did you approach it?',
+      'Describe a situation where you made a mistake. What happened and what did you learn?',
+      'Give an example of a time you worked successfully as part of a team.',
+      'Tell me about a goal you set for yourself and how you achieved it.',
+      'Describe a time you received constructive feedback. How did you respond?'
+    ],
+    mid: [
+      'Tell me about a time you managed competing priorities with a tight deadline.',
+      'Describe a situation where you disagreed with a colleague. How did you resolve it?',
+      'Give an example of a time you identified a problem before it became critical.',
+      'Tell me about a project you\'re particularly proud of. What was your contribution?',
+      'Describe a time you had to influence someone without direct authority.'
+    ],
+    senior: [
+      'Tell me about a time you led a high-stakes project. What was the outcome?',
+      'Describe a situation where you had to make a decision with incomplete information.',
+      'Give an example of how you\'ve mentored or developed someone on your team.',
+      'Tell me about a time you drove a significant change in your organization.',
+      'Describe a failure you experienced. What did you learn and how did it change your approach?'
+    ],
+    lead: [
+      'Tell me about a time you had to make an unpopular decision as a leader.',
+      'Describe how you\'ve built and maintained a high-performing team culture.',
+      'Give an example of navigating a complex organizational challenge.',
+      'Tell me about a time you had to advocate for your team to leadership.',
+      'Describe how you\'ve handled a significant performance issue on your team.'
+    ]
+  },
+  technical: {
+    entry: [
+      'Walk me through your educational background and any projects relevant to this role.',
+      'What tools or technologies are you most comfortable with right now?',
+      'How do you approach learning a new technical skill or tool?',
+      'Describe a technical challenge you solved. What was your process?',
+      'What do you do when you get stuck on a technical problem?'
+    ],
+    mid: [
+      'Describe your technical decision-making process when evaluating new tools or approaches.',
+      'Walk me through a complex technical problem you solved and your approach.',
+      'How do you stay current with developments in your field?',
+      'Tell me about a time you improved a technical process or system.',
+      'How do you approach code quality / documentation / technical standards in your work?'
+    ],
+    senior: [
+      'How do you evaluate technical trade-offs when making architecture decisions?',
+      'Describe a technically complex project you owned from design to delivery.',
+      'How do you ensure technical quality across a team or codebase?',
+      'Tell me about a time you pushed back on a technical direction. How did you approach it?',
+      'How do you balance technical debt against shipping speed?'
+    ],
+    lead: [
+      'How do you set technical direction and standards for your team?',
+      'Describe your approach to technical hiring and evaluating candidates.',
+      'How do you keep your team\'s technical skills sharp while managing delivery?',
+      'Tell me about a major technical initiative you drove that had broad organizational impact.',
+      'How do you handle technical disagreements within your team?'
+    ]
+  },
+  culture: {
+    entry: [
+      'What kind of work environment helps you do your best work?',
+      'How do you prefer to receive feedback?',
+      'What motivates you in your day-to-day work?',
+      'How do you balance quality with meeting deadlines?',
+      'What does a great team look like to you?'
+    ],
+    mid: [
+      'What values are most important to you in a workplace?',
+      'How do you contribute to team culture outside of your core responsibilities?',
+      'Tell me about a company culture where you thrived. What made it work?',
+      'How do you handle ambiguity or uncertainty at work?',
+      'What does work-life balance mean to you and how do you maintain it?'
+    ],
+    senior: [
+      'How do you model and reinforce company values in your day-to-day work?',
+      'Tell me about a time you helped improve team culture or morale.',
+      'How do you build trust with colleagues and stakeholders?',
+      'What does psychological safety mean to you and how do you foster it?',
+      'How do you approach diversity and inclusion in your work and team?'
+    ],
+    lead: [
+      'How do you intentionally build and sustain team culture as a leader?',
+      'Describe your leadership philosophy and how it shows up day-to-day.',
+      'How do you handle cultural misalignment in your team?',
+      'What does an inclusive team look like to you and how do you create it?',
+      'How do you balance performance expectations with employee wellbeing?'
+    ]
+  },
+  situational: {
+    entry: [
+      'If you were given an unclear assignment, what would you do?',
+      'Imagine you\'re behind on a deadline. How would you handle it?',
+      'If two teammates disagreed on how to approach a task, how would you handle it?',
+      'You discover an error in work you already submitted. What do you do?',
+      'A colleague asks for help when you\'re already busy. What do you do?'
+    ],
+    mid: [
+      'A major project is at risk of missing its deadline. How do you respond?',
+      'A stakeholder requests a change that would significantly impact your timeline. What do you do?',
+      'You notice a process that seems inefficient. How do you approach changing it?',
+      'Two senior stakeholders have conflicting priorities for your work. How do you navigate that?',
+      'You\'re asked to take on a project outside your area of expertise. How do you approach it?'
+    ],
+    senior: [
+      'A project you\'re leading is significantly off track. How do you course-correct?',
+      'Executive leadership wants to change direction mid-project. How do you handle it?',
+      'You identify a significant risk that others don\'t see. How do you escalate it?',
+      'A key team member announces they\'re leaving at a critical project moment. What do you do?',
+      'You\'re asked to deliver more with fewer resources. How do you prioritize?'
+    ],
+    lead: [
+      'Your team is missing targets consistently. How do you diagnose and address it?',
+      'Two high-performing employees are in conflict. How do you resolve it?',
+      'You\'re asked to make a significant headcount reduction. How do you approach it?',
+      'A project critical to the company is in serious jeopardy. What steps do you take?',
+      'You disagree with a directive from above. How do you handle it with your team?'
+    ]
+  }
+};
+
+// ── Helpers ────────────────────────────────────────────────────────────────────
+function $(id){ return document.getElementById(id); }
+function getStore(key, fallback){ try{ return JSON.parse(localStorage.getItem(key)) || fallback; } catch(e){ return fallback; } }
+function setStore(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+function fmt(n){ return '$' + Math.round(n).toLocaleString(); }
+
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('show'); });
+  $('pane-' + name).classList.add('show');
+  $('tab-btn-' + name).classList.add('active');
+}
+
+function showSubTab(group, name){
+  document.querySelectorAll('.subtab[data-group="'+group+'"]').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.subpane[data-group="'+group+'"]').forEach(function(p){ p.classList.remove('show'); });
+  document.querySelector('.subtab[data-group="'+group+'"][data-name="'+name+'"]').classList.add('active');
+  document.querySelector('.subpane[data-group="'+group+'"][data-name="'+name+'"]').classList.add('show');
+}
+
+function populateSelects(){
+  ['pay-industry','jd-industry','iq-industry'].forEach(function(id){
+    var sel = $(id); if(!sel) return;
+    INDUSTRIES.forEach(function(ind){
+      var o = document.createElement('option');
+      o.value = ind; o.textContent = ind;
+      if(ind === 'Technology & Software') o.selected = true;
+      sel.appendChild(o);
+    });
+  });
+  var cityEl = $('pay-city');
+  Object.keys(CITIES).forEach(function(city){
+    var o = document.createElement('option');
+    o.value = city; o.textContent = city;
+    if(city === 'Austin, TX') o.selected = true;
+    cityEl.appendChild(o);
+  });
+}
+
+function updateTitleSuggestions(){
+  var ind = $('pay-industry').value;
+  var suggestions = {
+    'Technology & Software':['Software Engineer','Product Manager','Data Scientist','DevOps Engineer','UX Designer','Engineering Manager','CTO','Frontend Developer','Backend Developer','Full Stack Engineer'],
+    'Finance & Banking':['Financial Analyst','Investment Banker','Accountant','Risk Manager','CFO','Portfolio Manager','Compliance Officer','Controller','Treasury Analyst'],
+    'Healthcare & Medical':['Registered Nurse','Physician','Medical Director','Healthcare Administrator','Pharmacist','Physical Therapist','Clinical Analyst','CMO'],
+    'Legal':['Attorney','Paralegal','Legal Counsel','General Counsel','Compliance Manager','Contract Specialist'],
+    'Marketing & Advertising':['Marketing Manager','Brand Strategist','Content Manager','SEO Specialist','CMO','Growth Manager','Social Media Manager','Creative Director'],
+    'Education':['Teacher','Professor','Curriculum Developer','Academic Dean','School Principal','Instructional Designer','Academic Advisor'],
+    'Manufacturing':['Operations Manager','Quality Engineer','Plant Manager','Supply Chain Manager','Process Engineer','Manufacturing Director'],
+    'Retail & E-commerce':['Store Manager','Merchandising Manager','E-commerce Manager','Buyer','Retail Director','Supply Chain Coordinator'],
+    'Construction & Real Estate':['Project Manager','Civil Engineer','Real Estate Agent','Property Manager','Construction Manager','Estimator'],
+    'Hospitality & Tourism':['Hotel Manager','Event Coordinator','Director of Operations','Food & Beverage Manager','Guest Relations Manager'],
+    'Non-profit':['Program Manager','Development Director','Executive Director','Grant Writer','Community Outreach Manager'],
+    'Government':['Policy Analyst','Program Administrator','Budget Analyst','Public Affairs Officer','City Planner'],
+    'Media & Entertainment':['Content Producer','Creative Director','Journalist','Digital Media Manager','Talent Manager'],
+    'Transportation & Logistics':['Logistics Manager','Supply Chain Analyst','Operations Director','Fleet Manager','Procurement Manager'],
+    'Energy & Utilities':['Energy Engineer','Environmental Manager','Operations Manager','Project Engineer','Utilities Director']
+  };
+  var dl = $('title-suggestions');
+  dl.innerHTML = '';
+  var list = suggestions[ind] || [];
+  list.forEach(function(t){
+    var o = document.createElement('option'); o.value = t; dl.appendChild(o);
+  });
+}
+
+// ── Pay range calculator ───────────────────────────────────────────────────────
+function calcPay(){
+  var title = $('pay-title').value.trim() || 'Professional';
+  var industry = $('pay-industry').value;
+  var city = $('pay-city').value;
+  var exp = parseInt($('pay-exp').value);
+  var size = $('pay-size').value;
+
+  var bases = BASE_PAY[industry] || BASE_PAY['Technology & Software'];
+  var base = bases[EXP_IDX[exp]] * 1000;
+
+  // apply title modifier
+  var titleMod = 1.0;
+  var titleLower = title.toLowerCase();
+  Object.keys(TITLE_MODS).forEach(function(kw){
+    if(titleLower.indexOf(kw) >= 0) titleMod = Math.max(titleMod, TITLE_MODS[kw]);
+  });
+  base *= titleMod;
+
+  var cityMult = CITIES[city] || 1.0;
+  var sizeMult = SIZE_MULT[size];
+  var mid = Math.round(base * cityMult * sizeMult / 1000) * 1000;
+
+  var p10 = Math.round(mid * 0.75 / 1000) * 1000;
+  var p25 = Math.round(mid * 0.87 / 1000) * 1000;
+  var p50 = mid;
+  var p75 = Math.round(mid * 1.14 / 1000) * 1000;
+  var p90 = Math.round(mid * 1.28 / 1000) * 1000;
+
+  var expLabel = $('pay-exp').options[$('pay-exp').selectedIndex].text.split(' (')[1].replace(')','');
+  var sizeLabel = $('pay-size').options[$('pay-size').selectedIndex].text;
+  var cityMod = ((cityMult - 1) * 100).toFixed(0);
+  var cityStr = cityMod >= 0 ? '+'+cityMod+'%' : cityMod+'%';
+
+  var html = '<div class="card">'+
+    '<div class="card-header">'+
+      '<p class="card-title">Pay range results</p>'+
+      '<span class="badge badge-blue">'+industry+'</span>'+
+    '</div>'+
+    '<div style="margin-bottom:1rem;">'+
+      '<div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;">'+title+'</div>'+
+      '<div style="font-size:13px;color:var(--text-muted);margin-top:3px;">'+city+' &bull; '+expLabel+' &bull; '+sizeLabel+'</div>'+
+    '</div>'+
+    '<div class="metric-grid">'+
+      '<div class="metric"><div class="metric-label">Median (50th)</div><div class="metric-value">'+fmt(p50)+'</div><div class="metric-sub">Market midpoint</div></div>'+
+      '<div class="metric"><div class="metric-label">Range</div><div class="metric-value" style="font-size:16px;">'+fmt(p25)+'–'+fmt(p75)+'</div><div class="metric-sub">25th–75th percentile</div></div>'+
+      '<div class="metric"><div class="metric-label">Location adj.</div><div class="metric-value" style="font-size:18px;">'+cityStr+'</div><div class="metric-sub">vs. national avg</div></div>'+
+    '</div>'+
+    '<div class="pay-bar-wrap">'+
+      '<div class="pay-bar-labels"><span>'+fmt(p10)+'</span><span style="color:var(--accent);font-weight:500;">'+fmt(p50)+'</span><span>'+fmt(p90)+'</span></div>'+
+      '<div class="pay-bar-track">'+
+        '<div class="pay-bar-fill" style="left:'+(((p10-p10)/(p90-p10))*100)+'%;width:100%;"></div>'+
+        '<div class="pay-bar-marker" style="left:'+(((p50-p10)/(p90-p10))*100)+'%;"></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="pay-percentiles">'+
+      '<div class="percentile-item"><div class="percentile-label">10th</div><div class="percentile-value">'+fmt(p10)+'</div></div>'+
+      '<div class="percentile-item"><div class="percentile-label">25th</div><div class="percentile-value">'+fmt(p25)+'</div></div>'+
+      '<div class="percentile-item highlighted"><div class="percentile-label">Median</div><div class="percentile-value">'+fmt(p50)+'</div></div>'+
+      '<div class="percentile-item"><div class="percentile-label">75th</div><div class="percentile-value">'+fmt(p75)+'</div></div>'+
+      '<div class="percentile-item"><div class="percentile-label">90th</div><div class="percentile-value">'+fmt(p90)+'</div></div>'+
+    '</div>'+
+    '<hr>'+
+    '<p style="font-size:12px;color:var(--text-dim);">Estimates based on industry benchmarks, geographic cost-of-labor data, and company size adjustments. Use as a guide alongside current market data from sources like BLS, Glassdoor, and Levels.fyi.</p>'+
+  '</div>';
+  $('pay-results').innerHTML = html;
+}
+
+// ── Job description generator ──────────────────────────────────────────────────
+function generateJD(){
+  var title = $('jd-title').value.trim() || 'Professional';
+  var industry = $('jd-industry').value;
+  var level = $('jd-level').value;
+  var arrangement = $('jd-arrangement').value;
+  var type = $('jd-type').value;
+
+  var arrangementStr = {onsite:'On-site',hybrid:'Hybrid',remote:'Remote'}[arrangement];
+  var typeStr = {fulltime:'Full-time',parttime:'Part-time',contract:'Contract'}[type];
+
+  var tmpl = (JD_TEMPLATES[industry] && JD_TEMPLATES[industry][level]) || JD_TEMPLATES._default[level] || JD_TEMPLATES._default.mid;
+
+  function fill(s){ return s.replace(/{title}/g, title).replace(/{industry}/g, industry); }
+
+  var html = '<div class="card">'+
+    '<div class="card-header">'+
+      '<p class="card-title">Job description</p>'+
+      '<div style="display:flex;gap:6px;">'+
+        '<span class="badge badge-blue">'+arrangementStr+'</span>'+
+        '<span class="badge badge-green">'+typeStr+'</span>'+
+        '<button class="btn btn-secondary btn-sm" onclick="copyJD()">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>'+
+          'Copy'+
+        '</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="jd-section">'+
+      '<div style="font-size:20px;font-weight:600;margin-bottom:4px;">'+title+'</div>'+
+      '<div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">'+industry+' &bull; '+arrangementStr+' &bull; '+typeStr+'</div>'+
+      '<div class="jd-section-title">About the role</div>'+
+      '<p>'+fill(tmpl.summary)+'</p>'+
+    '</div>'+
+    '<div class="jd-section">'+
+      '<div class="jd-section-title">Key responsibilities</div>'+
+      '<ul>'+tmpl.responsibilities.map(function(r){ return '<li>'+fill(r)+'</li>'; }).join('')+'</ul>'+
+    '</div>'+
+    '<div class="jd-section">'+
+      '<div class="jd-section-title">Requirements</div>'+
+      '<ul>'+tmpl.requirements.map(function(r){ return '<li>'+fill(r)+'</li>'; }).join('')+'</ul>'+
+    '</div>'+
+    '<div class="jd-section">'+
+      '<div class="jd-section-title">What we offer</div>'+
+      '<ul>'+tmpl.benefits.map(function(b){ return '<li>'+b+'</li>'; }).join('')+'</ul>'+
+    '</div>'+
+    '<hr>'+
+    '<p style="font-size:12px;color:var(--text-dim);">Review and customize this description before posting. Ensure compliance with local employment laws and inclusive language guidelines.</p>'+
+  '</div>';
+  $('jd-output').innerHTML = html;
+}
+
+function copyJD(){
+  var el = $('jd-output');
+  var text = el ? el.innerText : '';
+  navigator.clipboard.writeText(text).then(function(){
+    var btn = document.querySelector('#jd-output .btn-secondary');
+    if(btn){ btn.textContent = 'Copied!'; setTimeout(function(){ btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy'; }, 2000); }
+  });
+}
+
+// ── Interview questions ────────────────────────────────────────────────────────
+function generateIQ(){
+  var title = $('iq-title').value.trim() || 'Professional';
+  var level = $('iq-level').value;
+  var catSel = $('iq-cats');
+  var cats = Array.from(catSel.selectedOptions).map(function(o){ return o.value; });
+  if(!cats.length) cats = ['behavioral','technical','culture','situational'];
+
+  var catColors = {behavioral:'behavioral',technical:'technical',culture:'culture',situational:'situational'};
+  var catLabels = {behavioral:'Behavioral',technical:'Technical',culture:'Culture fit',situational:'Situational'};
+  var catIcons = {
+    behavioral:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
+    technical:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    culture:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>',
+    situational:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>'
+  };
+
+  var levelKey = (level === 'lead' || level === 'director') ? 'lead' : level;
+
+  var html = '<div class="card">'+
+    '<div class="card-header"><p class="card-title">Interview questions for '+title+'</p>'+
+    '<button class="btn btn-secondary btn-sm" onclick="copyIQ()">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy</button>'+
+    '</div>';
+
+  cats.forEach(function(cat){
+    var qs = IQ_BANK[cat] && IQ_BANK[cat][levelKey] ? IQ_BANK[cat][levelKey] : [];
+    if(!qs.length) return;
+    html += '<div class="q-category">'+
+      '<div class="q-category-title">'+catIcons[cat]+catLabels[cat]+'</div>'+
+      '<div class="q-list">'+
+      qs.map(function(q,i){
+        return '<div class="q-item '+catColors[cat]+'">'+
+          '<span class="q-num">'+(i+1)+'.</span>'+
+          '<span class="q-text">'+q+'</span>'+
+        '</div>';
+      }).join('')+
+      '</div></div>';
+  });
+  html += '<hr><p style="font-size:12px;color:var(--text-dim);">Adapt questions to your specific role and context. Ensure compliance with fair hiring laws — avoid questions about age, religion, family status, national origin, or disability.</p></div>';
+  $('iq-output').innerHTML = html;
+}
+
+function copyIQ(){
+  var el = $('iq-output');
+  navigator.clipboard.writeText(el ? el.innerText : '').then(function(){
+    var btn = document.querySelector('#iq-output .btn-secondary');
+    if(btn){ btn.textContent = 'Copied!'; setTimeout(function(){ btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy'; }, 2000); }
+  });
+}
+
+// ── Candidate comparison ───────────────────────────────────────────────────────
+function renderCriteriaSliders(){
+  var html = '';
+  CRITERIA.forEach(function(c){
+    html += '<div class="criteria-editor">'+
+      '<label>'+c.label+' <span style="font-size:11px;color:var(--text-dim);" id="wlabel-'+c.id+'">'+c.weight+'%</span></label>'+
+      '<input type="range" min="0" max="50" value="'+c.weight+'" step="5" oninput="updateWeight(\''+c.id+'\',this.value)">'+
+    '</div>';
+  });
+  $('criteria-sliders').innerHTML = html;
+}
+
+function updateWeight(id, val){
+  var c = CRITERIA.find(function(x){ return x.id === id; });
+  if(c){ c.weight = parseInt(val); }
+  var lbl = $('wlabel-' + id);
+  if(lbl) lbl.textContent = val + '%';
+}
+
+function renderScoreInputs(){
+  var html = '<div style="display:grid;grid-template-columns:repeat('+Math.min(CRITERIA.length,3)+',1fr);gap:10px;margin-bottom:12px;">';
+  CRITERIA.forEach(function(c){
+    html += '<div class="form-group">'+
+      '<label>'+c.label+' (0–10)</label>'+
+      '<input type="number" id="score-'+c.id+'" min="0" max="10" placeholder="0–10">'+
+    '</div>';
+  });
+  html += '</div>';
+  $('score-inputs').innerHTML = html;
+}
+
+function toggleCriteriaEditor(){
+  var el = $('criteria-editor');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function calcCandidateScore(scores){
+  var totalWeight = CRITERIA.reduce(function(s,c){ return s + c.weight; }, 0) || 1;
+  var weighted = CRITERIA.reduce(function(s,c){
+    return s + (scores[c.id] || 0) * (c.weight / totalWeight);
+  }, 0);
+  return Math.round(weighted * 10) / 10;
+}
+
+function addCandidate(){
+  var name = $('cand-name').value.trim();
+  var role = $('cand-role').value.trim();
+  var exp = $('cand-exp').value;
+  var edu = $('cand-edu').value;
+  var notes = $('cand-notes').value.trim();
+  if(!name){ alert('Please enter a candidate name.'); return; }
+
+  var scores = {};
+  CRITERIA.forEach(function(c){
+    var val = parseFloat($('score-'+c.id).value) || 0;
+    scores[c.id] = Math.min(10, Math.max(0, val));
+  });
+
+  var candidates = getStore('hireiq_candidates', []);
+  candidates.push({ id: Date.now(), name:name, role:role||'—', exp:exp||'0', edu:edu, scores:scores, notes:notes });
+  setStore('hireiq_candidates', candidates);
+
+  // clear form
+  ['cand-name','cand-role','cand-exp','cand-notes'].forEach(function(id){ $(id).value=''; });
+  CRITERIA.forEach(function(c){ $('score-'+c.id).value=''; });
+  renderCompare();
+}
+
+function removeCandidate(id){
+  var candidates = getStore('hireiq_candidates', []).filter(function(c){ return c.id !== id; });
+  setStore('hireiq_candidates', candidates);
+  renderCompare();
+}
+
+function renderCompare(){
+  var candidates = getStore('hireiq_candidates', []);
+  var el = $('compare-results');
+  if(!candidates.length){
+    el.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><p>No candidates yet.</p><p class="empty-sub">Add your first candidate above to start comparing.</p></div>';
+    return;
+  }
+
+  var scored = candidates.map(function(c){
+    return Object.assign({}, c, { totalScore: calcCandidateScore(c.scores) });
+  }).sort(function(a,b){ return b.totalScore - a.totalScore; });
+
+  var eduLabels = {highschool:'High school',associate:'Associate',bachelor:'Bachelor\'s',master:'Master\'s',phd:'PhD',bootcamp:'Bootcamp/Cert'};
+  var maxScore = Math.max.apply(null, scored.map(function(c){ return c.totalScore; })) || 10;
+
+  function scoreColor(s){
+    if(s >= 7.5) return 'var(--green)';
+    if(s >= 5) return 'var(--accent)';
+    return 'var(--amber)';
+  }
+
+  // Cards
+  var cardsHtml = '<div class="candidate-grid">';
+  scored.forEach(function(c, i){
+    var isTop = i === 0;
+    cardsHtml += '<div class="candidate-card'+(isTop?' top-pick':'')+'" id="ccard-'+c.id+'">'+
+      '<div class="candidate-rank">'+(i+1)+'</div>'+
+      '<div class="candidate-name">'+c.name+'</div>'+
+      '<div class="candidate-meta">'+c.role+' &bull; '+c.exp+' yrs &bull; '+eduLabels[c.edu]+'</div>'+
+      '<div class="score-circle" style="border-color:'+scoreColor(c.totalScore)+';color:'+scoreColor(c.totalScore)+';">'+c.totalScore.toFixed(1)+'</div>'+
+      CRITERIA.map(function(cr){
+        var s = c.scores[cr.id] || 0;
+        return '<div class="score-bar-row">'+
+          '<div class="score-bar-label">'+cr.label+'</div>'+
+          '<div class="score-bar-track"><div class="score-bar-fill" style="width:'+(s/10*100)+'%;background:'+scoreColor(s*0.75+c.totalScore*0.25)+';"></div></div>'+
+          '<div class="score-bar-val">'+s+'</div>'+
+        '</div>';
+      }).join('')+
+      (c.notes ? '<div style="margin-top:10px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:8px;">'+c.notes+'</div>' : '')+
+      '<div style="margin-top:10px;">'+
+        '<button class="btn btn-danger btn-sm" style="width:100%;" onclick="removeCandidate('+c.id+')">Remove</button>'+
+      '</div>'+
+    '</div>';
+  });
+  cardsHtml += '</div>';
+
+  // Ranking list
+  var rankHtml = '<div class="card" style="margin-top:1rem;">'+
+    '<p class="card-title">Ranked summary</p>'+
+    '<div class="ranking-list">';
+  scored.forEach(function(c,i){
+    rankHtml += '<div class="ranking-item'+(i<3?' rank-'+(i+1):'')+'" >'+
+      '<div class="rank-num">#'+(i+1)+'</div>'+
+      '<div class="rank-info"><div class="rank-name">'+c.name+'</div><div class="rank-role">'+c.role+' &bull; '+c.exp+' yrs exp</div></div>'+
+      '<div class="rank-score-wrap"><div class="rank-score" style="color:'+scoreColor(c.totalScore)+';">'+c.totalScore.toFixed(1)+'</div><div class="rank-score-label">/ 10</div></div>'+
+    '</div>';
+  });
+  rankHtml += '</div></div>';
+
+  el.innerHTML = cardsHtml + rankHtml;
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', function(){
+  populateSelects();
+  updateTitleSuggestions();
+  renderCriteriaSliders();
+  renderScoreInputs();
+  renderCompare();
+});
+</script>
+</body>
+</html>
